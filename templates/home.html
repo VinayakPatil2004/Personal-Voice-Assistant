@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Secure First Login For VINA</h2>
+    <p>Signup once, login once, then wake VINA with your voice every time.</p>
+    <div class="row">
+        <a class="btn" href="{{ url_for('signup') }}">Create Account</a>
+        <a class="btn btn-outline" href="{{ url_for('login') }}">Login</a>
+    </div>
+</section>
+{% endblock %}

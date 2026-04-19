@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Signup</h2>
+    <p>If another account is logged in, logout first before creating a new one.</p>
+    <form method="post" class="form">
+        <label>Name</label>
+        <input name="name" required>
+
+        <label>Email</label>
+        <input name="email" type="email" required>
+
+        <label>Password</label>
+        <input name="password" type="password" minlength="8" required>
+
+        <label>Confirm Password</label>
+        <input name="confirm_password" type="password" minlength="8" required>
+
+        <button class="btn" type="submit">Signup with Password</button>
+    </form>
+
+    <hr>
+    <a class="btn btn-google" href="{{ url_for('google_auth', mode='signup') }}">Signup with Google</a>
+</section>
+{% endblock %}

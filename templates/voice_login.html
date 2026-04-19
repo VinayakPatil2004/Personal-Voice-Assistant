@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VINA Voice Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='voice_cinematic.css') }}">
+</head>
+<body class="voice-page">
+    <div class="fx-particles"></div>
+
+    <main class="voice-container">
+        <h2 class="voice-title">System Locked</h2>
+        
+        <button id="verifyBtn" class="mic-button" aria-label="Tap to speak" type="button">
+            <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        </button>
+
+        <p id="status" class="status-text">Tap to unlock using voice</p>
+    </main>
+
+    <div class="ghost-actions">
+        <a href="{{ url_for('setup_voice') }}" class="ghost-link">Re-Enroll Voice</a>
+        <a href="{{ url_for('dashboard') }}" class="ghost-link">Dashboard/Cancel</a>
+    </div>
+
+    <!-- The actual voice logic from voice_capture.js -->
+    <script src="{{ url_for('static', filename='voice_capture.js') }}"></script>
+    <script>
+    (() => {
+        const verifyBtn = document.getElementById("verifyBtn");
+        const statusEl = document.getElementById("status");
+        const titleEl = document.querySelector(".voice-title");
+
+        verifyBtn.addEventListener("click", async () => {
+            if (verifyBtn.disabled) return;
+            
+            verifyBtn.disabled = true;
+            verifyBtn.classList.add("is-recording");
+            titleEl.textContent = "Listening";
+            statusEl.textContent = "Recording for 3 seconds...";
+            
+            try {
+                // Wait for the JS function provided by voice_capture.js
+                const audioBase64 = await window.recordVoiceAsWavBase64(3000);
+                
+                statusEl.textContent = "Verifying voice and tone...";
+                const response = await fetch("{{ url_for('voice_verify') }}", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({ audio: audioBase64 })
+                });
+                
+                const data = await response.json();
+                
+                // Construct feedback
+                const scoreText = data.score !== undefined ? ` (score: ${data.score})` : "";
+                const attemptsText = data.attempts_remaining !== undefined ? ` | Attempts left: ${data.attempts_remaining}` : "";
+                statusEl.textContent = data.message + scoreText + attemptsText;
+                
+                if (data.success) {
+                    verifyBtn.classList.remove("is-recording");
+                    titleEl.textContent = "Unlocked";
+                    titleEl.style.color = "#00e1ff";
+                    titleEl.style.textShadow = "0 0 20px rgba(0, 225, 255, 0.8)";
+                    
+                    setTimeout(() => {
+                        window.location.href = "{{ url_for('dashboard') }}";
+                    }, 800);
+                    return;
+                }
+                
+                if (data.redirect_url) {
+                    setTimeout(() => {
+                        window.location.href = data.redirect_url;
+                    }, 1200);
+                }
+            } catch (error) {
+                titleEl.textContent = "Locked";
+                statusEl.textContent = error.message || "Error capturing audio.";
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.classList.remove("is-recording");
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

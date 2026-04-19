@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="assistant-shell">
+    <div class="assistant-hero">
+        <div>
+            <p class="eyebrow">Personal Assistant Workspace</p>
+            <h2>{{ current_user.name }}, your VINA dashboard is ready</h2>
+            <p class="hero-copy">
+                This is a responsive dummy assistant dashboard. We can expand each module step by step into full features.
+            </p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-box">
+                <span>Voice Security</span>
+                <strong>{{ "Active" if has_profile else "Not Enrolled" }}</strong>
+            </div>
+            <div class="stat-box">
+                <span>Last Unlock</span>
+                <strong>{{ voice_verified_at or "Verified this session" }}</strong>
+            </div>
+            <div class="stat-box">
+                <span>Unlock Active Until</span>
+                <strong>{{ voice_verified_until or "Voice check required" }}</strong>
+            </div>
+            <div class="stat-box">
+                <span>Local Time</span>
+                <strong id="liveTime">--</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="assistant-grid">
+        <article class="panel">
+            <h3>Quick Start</h3>
+            <div class="row">
+                <a class="btn" href="{{ url_for('wake_vina') }}">Re-Verify Voice</a>
+                <a class="btn btn-outline" href="{{ url_for('setup_voice') }}">Enroll/Change Voice</a>
+                <a class="btn btn-outline" href="{{ url_for('set_password') }}">Set Password</a>
+            </div>
+        </article>
+
+        <article class="panel">
+            <h3>Step-By-Step Flow</h3>
+            <ol class="step-list">
+                <li>Signup or Login once</li>
+                <li>Verify voice to unlock dashboard</li>
+                <li>Use assistant modules below</li>
+                <li>Later we convert dummy modules into real AI features</li>
+            </ol>
+        </article>
+
+        <article class="panel">
+            <h3>Dummy Commands</h3>
+            <div class="command-grid">
+                <button class="btn btn-outline cmd-btn" data-command="summarize">Summarize Notes</button>
+                <button class="btn btn-outline cmd-btn" data-command="schedule">Plan My Day</button>
+                <button class="btn btn-outline cmd-btn" data-command="mail">Draft Email</button>
+                <button class="btn btn-outline cmd-btn" data-command="research">Research Topic</button>
+            </div>
+            <p id="commandOutput" class="status">Try a command to see dummy assistant response.</p>
+        </article>
+
+        <article class="panel">
+            <h3>Reminders</h3>
+            <div class="row">
+                <input id="reminderInput" type="text" placeholder="Add reminder">
+                <button id="addReminder" class="btn" type="button">Add</button>
+            </div>
+            <ul id="reminderList" class="simple-list">
+                <li>Check calendar at 10:00 AM</li>
+                <li>Drink water reminder</li>
+            </ul>
+        </article>
+
+        <article class="panel panel-wide">
+            <h3>Assistant Notes</h3>
+            <p class="status">Saved in your browser as dummy data for now.</p>
+            <textarea id="assistantNotes" rows="6" placeholder="Write your tasks and ideas..."></textarea>
+        </article>
+    </div>
+</section>
+<script src="{{ url_for('static', filename='dashboard_dummy.js') }}"></script>
+{% endblock %}

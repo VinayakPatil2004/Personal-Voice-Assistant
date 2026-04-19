@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Enroll Voice</h2>
+    <p>Record your voice sample and speak a full sentence. VINA will use voice + tone detection for unlock.</p>
+
+    {% if has_profile %}
+        <p class="status">Voice profile already exists. You can re-enroll to replace it.</p>
+    {% endif %}
+
+    <div class="row">
+        <button id="enrollBtn" class="btn" type="button">Record 4s and Save Voice</button>
+        <a class="btn btn-outline" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+    <p id="status" class="status">Status: Ready</p>
+</section>
+
+<script src="{{ url_for('static', filename='voice_capture.js') }}"></script>
+<script>
+(() => {
+    const enrollBtn = document.getElementById("enrollBtn");
+    const statusEl = document.getElementById("status");
+
+    enrollBtn.addEventListener("click", async () => {
+        enrollBtn.disabled = true;
+        statusEl.textContent = "Status: Recording your voice sample...";
+        try {
+            const audioBase64 = await window.recordVoiceAsWavBase64(4000);
+            statusEl.textContent = "Status: Processing sample...";
+            const response = await fetch("{{ url_for('voice_enroll') }}", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ audio: audioBase64 })
+            });
+            const data = await response.json();
+            statusEl.textContent = data.message;
+            if (data.success) {
+                setTimeout(() => {
+                    window.location.href = "{{ url_for('voice_login') }}";
+                }, 700);
+            }
+        } catch (error) {
+            statusEl.textContent = "Status: " + error.message;
+        } finally {
+            enrollBtn.disabled = false;
+        }
+    });
+})();
+</script>
+{% endblock %}

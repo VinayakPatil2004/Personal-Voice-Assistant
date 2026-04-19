@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>VINA Is Awake</h2>
+    <p>Voice authentication successful. Your assistant is now unlocked.</p>
+    <div class="row">
+        <a class="btn" href="{{ url_for('wake_vina') }}">Re-Verify Voice</a>
+        <a class="btn btn-outline" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+</section>
+{% endblock %}

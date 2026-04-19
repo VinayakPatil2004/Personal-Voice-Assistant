@@ -1,0 +1,56 @@
+<svg width="720" height="220" viewBox="0 0 720 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vinaCore" x1="36" y1="18" x2="188" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="vinaText" x1="220" y1="52" x2="560" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E2F0FF"/>
+      <stop offset="0.5" stop-color="#A5F3FC"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <radialGradient id="vinaGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(108 110) rotate(90) scale(92)">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40" y="-40" width="280" height="280" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="textGlow" x="190" y="20" width="520" height="190" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2.4" result="textBlur"/>
+      <feMerge>
+        <feMergeNode in="textBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="108" cy="110" r="90" fill="url(#vinaGlow)"/>
+  <rect x="24" y="26" width="168" height="168" rx="42" stroke="url(#vinaCore)" stroke-opacity="0.45" stroke-width="2.5"/>
+
+  <g filter="url(#softGlow)">
+    <path d="M56 58L96 162H120L160 58H136L108 133L80 58H56Z" fill="url(#vinaCore)"/>
+  </g>
+
+  <path d="M104 30V54" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="104" cy="22" r="6" fill="#A5F3FC"/>
+  <path d="M128 42V64" stroke="#C4B5FD" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="128" cy="36" r="4.2" fill="#DDD6FE"/>
+
+  <g filter="url(#textGlow)">
+    <text
+      x="225"
+      y="147"
+      fill="url(#vinaText)"
+      font-family="Manrope, Segoe UI, Arial, sans-serif"
+      font-size="120"
+      font-weight="800"
+      letter-spacing="4"
+    >VINA</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Login</h2>
+    <form method="post" class="form">
+        <label>Email</label>
+        <input name="email" type="email" required>
+
+        <label>Password</label>
+        <input name="password" type="password" minlength="8" required>
+
+        <label class="checkbox">
+            <input type="checkbox" name="remember" checked>
+            Remember login (one-time login style)
+        </label>
+
+        <button class="btn" type="submit">Login with Password</button>
+    </form>
+
+    <hr>
+    <a class="btn btn-google" href="{{ url_for('google_auth', mode='login') }}">Login with Google</a>
+</section>
+{% endblock %}

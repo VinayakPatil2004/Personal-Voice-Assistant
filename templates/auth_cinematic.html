@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VINA Authentication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth_cinematic.css') }}">
+</head>
+<body class="auth-page" data-mode="{{ initial_mode|default('login') }}">
+    <div class="fx-scene" aria-hidden="true">
+        <div class="fx-orb orb-a"></div>
+        <div class="fx-orb orb-b"></div>
+        <div class="fx-orb orb-c"></div>
+        <div id="ai-swarm" class="ai-swarm"></div>
+        <div id="cursor-bot" class="cursor-bot"></div>
+    </div>
+
+    <main class="auth-shell">
+        <section class="auth-card" role="region" aria-label="Authentication">
+            <div class="brand">
+                <img class="brand-logo" src="{{ url_for('static', filename='vina_logo.svg') }}" alt="VINA logo">
+                <h1 class="visually-hidden">VINA</h1>
+                <p>Secure access to your assistant workspace</p>
+            </div>
+
+            <div class="auth-toggle" id="auth-toggle" role="tablist" aria-label="Choose auth mode">
+                <span class="toggle-track" aria-hidden="true"></span>
+                <button class="toggle-btn" type="button" data-mode="login" role="tab" aria-selected="true">Login</button>
+                <button class="toggle-btn" type="button" data-mode="signup" role="tab" aria-selected="false">Signup</button>
+            </div>
+
+            <h2 class="auth-title" id="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Use your email and password to continue.</p>
+
+            <div class="form-stack">
+                <form id="login-form" class="auth-form" method="post" action="{{ url_for('login') }}" novalidate>
+                    <label>Email</label>
+                    <input name="email" type="email" autocomplete="email" required>
+
+                    <label>Password</label>
+                    <input name="password" type="password" minlength="8" autocomplete="current-password" required>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" name="remember" checked>
+                        <span>Remember this device</span>
+                    </label>
+
+                    <button class="primary-btn" type="submit">
+                        <span class="btn-text">Login</span>
+                    </button>
+                </form>
+
+                <form id="signup-form" class="auth-form hidden" method="post" action="{{ url_for('signup') }}" novalidate>
+                    <label>Full Name</label>
+                    <input name="name" autocomplete="name" required>
+
+                    <label>Email</label>
+                    <input name="email" type="email" autocomplete="email" required>
+
+                    <label>Password</label>
+                    <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+
+                    <label>Confirm Password</label>
+                    <input name="confirm_password" type="password" minlength="8" autocomplete="new-password" required>
+
+                    <button class="primary-btn" type="submit">
+                        <span class="btn-text">Create Account</span>
+                    </button>
+                </form>
+            </div>
+
+            <p id="auth-feedback" class="auth-feedback" aria-live="polite"></p>
+
+            <div class="auth-actions">
+                <a id="google-auth-link" class="secondary-btn" href="{{ url_for('google_auth', mode='login') }}">
+                    Continue with Google
+                </a>
+                <a class="ghost-link" href="{{ url_for('home') }}">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        <script id="flash-data" type="application/json">{{ messages|tojson }}</script>
+    {% endwith %}
+
+    <script>
+        window.AUTH_CONFIG = {{ {
+            "initialMode": initial_mode|default("login"),
+            "googleLoginUrl": url_for("google_auth", mode="login"),
+            "googleSignupUrl": url_for("google_auth", mode="signup"),
+            "homeUrl": url_for("home")
+        } | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='auth_cinematic.js') }}"></script>
+</body>
+</html>
